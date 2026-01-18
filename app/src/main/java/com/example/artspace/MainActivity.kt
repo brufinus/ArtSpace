@@ -4,17 +4,17 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredHeightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -23,13 +23,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -58,7 +58,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun ArtSpaceLayout(modifier: Modifier = Modifier) {
-    var artState by remember { mutableStateOf(0) }
+    var artState by remember { mutableIntStateOf(0) }
     val displayState = artState + 1
     val imageResource = when(artState) {
         0 -> R.drawable.bailey_1_edited
@@ -89,17 +89,14 @@ fun ArtSpaceLayout(modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .padding(16.dp)
-            .fillMaxSize()
+            .fillMaxHeight()
     ) {
-        Surface(
-            border = BorderStroke(8.dp, Color.DarkGray),
-            modifier = Modifier
-                .shadow(8.dp)
-                .requiredHeightIn(150.dp, 500.dp)
-        ) {
+        Box(modifier = Modifier.weight(1f)) {
             Image(
                 painterResource(imageResource),
-                contentDescription = stringResource(contentDescResource)
+                contentDescription = stringResource(contentDescResource),
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.border(width = 8.dp, color = Color.DarkGray)
             )
         }
         Column {
